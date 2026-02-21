@@ -19,16 +19,19 @@ public class PostRepository(AppDbContext db) : IPostRepository {
 
     public async Task<Post> AddAsync(Post post) {
         var newPost = await db.Posts.AddAsync(post);
+        await db.SaveChangesAsync();
         return newPost.Entity;
     }
 
     public async Task<Post> UpdateAsync(Post post) {
         var updatedPost = db.Posts.Update(post);
+        await db.SaveChangesAsync();
         return updatedPost.Entity;
     }
 
     public async Task DeleteAsync(int id) {
         var post = await GetByIdAsync(id);
+        await db.SaveChangesAsync();
         db.Posts.Remove(post);
     }
 }
